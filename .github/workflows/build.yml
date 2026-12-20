@@ -6,7 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q ./*.zip -d src
+      - run: unzip -q "$(ls | grep -i test | head -1)" -d src
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
